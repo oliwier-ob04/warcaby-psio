@@ -1,13 +1,19 @@
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import cv2
 
-def pobierz_klatke(indeks_kamery: int = 2, sciezka_zapisu: str = "data/klatka.png"):
-    cap = cv2.VideoCapture(indeks_kamery)
-    ret, frame = cap.read()
-    cap.release()
-    if not ret:
-        raise RuntimeError("Nie udało się pobrać obrazu z kamery.")
-    cv2.imwrite(sciezka_zapisu, frame)
-    return frame
+cap = cv2.VideoCapture(2, cv2.CAP_V4L2)
 
-if __name__ == "__main__":
-    pobierz_klatke()
+class StreamHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "multipart/x-mixed-replace; boundary=frame")
+        self.end_headers()
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
+            _, jpg = cv2.imencode(".jpg", frame)
+            self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg.tobytes() + b"\r\n")
+
+print("Otwórz w przeglądarce: http://127.0.0.1:8080")
+HTTPServer(("127.0.0.1", 8080), StreamHandler).serve_forever()
