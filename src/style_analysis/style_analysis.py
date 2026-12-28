@@ -83,6 +83,16 @@ def poziom_gracza(ruchy, gracz):
         return "Średniozaawansowany"
     else:
         return "Początkujący"
+# Kompleksowa analiza stylu gry
+def analiza_stylu(ruchy, gracz):
+    return {
+        "srednia_dlugosc_ruchu": srednia_dlugosc_ruchu(ruchy, gracz),
+        "liczba_bic": liczba_bic(ruchy, gracz),
+        "liczba_damek": liczba_damek(ruchy, gracz),
+        "sredni_czas_ruchu": sredni_czas_ruchu(ruchy, gracz),
+        "liczba_bledow": liczba_bledow(ruchy, gracz),
+        "poziom_gracza": poziom_gracza(ruchy, gracz)
+    }
 # Testowanie funkcji
 if __name__ == "__main__":
     sciezka = Path(__file__).parent / "test_data.json"
@@ -108,3 +118,6 @@ if __name__ == "__main__":
     print("\nPoziom gracza:")
     print("Białe:", poziom_gracza(ruchy, "white"))
     print("Czarne:", poziom_gracza(ruchy, "black"))
+    print("\nKompleksowa analiza stylu gry:")
+    print("Białe:", analiza_stylu(ruchy, "white"))
+    print("Czarne:", analiza_stylu(ruchy, "black"))
