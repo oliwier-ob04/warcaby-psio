@@ -25,7 +25,15 @@ def srednia_dlugosc_ruchu(ruchy, gracz):
         return 0
 
     return sum(dlugosci) / len(dlugosci)
+# Zliczanie liczby bić gracza
+def liczba_bic(ruchy, gracz):
+    licznik = 0
 
+    for ruch in ruchy:
+        if ruch["player"] == gracz:
+            licznik += ruch["captures"]
+
+    return licznik
 
 # Testowanie funkcji
 if __name__ == "__main__":
@@ -37,3 +45,6 @@ if __name__ == "__main__":
     print("Średnia długość ruchu:")
     print("Białe:", srednia_dlugosc_ruchu(ruchy, "white"))
     print("Czarne:", srednia_dlugosc_ruchu(ruchy, "black"))
+    print("\nLiczba bić:")
+    print("Białe:", liczba_bic(ruchy, "white"))
+    print("Czarne:", liczba_bic(ruchy, "black"))
