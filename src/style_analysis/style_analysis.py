@@ -64,6 +64,25 @@ def liczba_bledow(ruchy, gracz):
             licznik += 1
 
     return licznik
+# Klasyfikacja poziomu gracza
+def poziom_gracza(ruchy, gracz):
+    liczba_ruchow = 0
+
+    for ruch in ruchy:
+        if ruch["player"] == gracz:
+            liczba_ruchow += 1
+
+    if liczba_ruchow == 0:
+        return "Brak danych"
+
+    procent_bledow = liczba_bledow(ruchy, gracz) / liczba_ruchow * 100
+
+    if procent_bledow <= 10:
+        return "Zaawansowany"
+    elif procent_bledow <= 30:
+        return "Średniozaawansowany"
+    else:
+        return "Początkujący"
 # Testowanie funkcji
 if __name__ == "__main__":
     sciezka = Path(__file__).parent / "test_data.json"
@@ -86,3 +105,6 @@ if __name__ == "__main__":
     print("\nLiczba błędów strategicznych:")
     print("Białe:", liczba_bledow(ruchy, "white"))
     print("Czarne:", liczba_bledow(ruchy, "black"))
+    print("\nPoziom gracza:")
+    print("Białe:", poziom_gracza(ruchy, "white"))
+    print("Czarne:", poziom_gracza(ruchy, "black"))
