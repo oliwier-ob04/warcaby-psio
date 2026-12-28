@@ -34,7 +34,15 @@ def liczba_bic(ruchy, gracz):
             licznik += ruch["captures"]
 
     return licznik
+# Zliczanie promocji na damkę
+def liczba_damek(ruchy, gracz):
+    licznik = 0
 
+    for ruch in ruchy:
+        if ruch["player"] == gracz and ruch["promotion"]:
+            licznik += 1
+
+    return licznik
 # Testowanie funkcji
 if __name__ == "__main__":
     sciezka = Path(__file__).parent / "test_data.json"
@@ -48,3 +56,6 @@ if __name__ == "__main__":
     print("\nLiczba bić:")
     print("Białe:", liczba_bic(ruchy, "white"))
     print("Czarne:", liczba_bic(ruchy, "black"))
+    print("\nLiczba promocji na damkę:")
+    print("Białe:", liczba_damek(ruchy, "white"))
+    print("Czarne:", liczba_damek(ruchy, "black"))
