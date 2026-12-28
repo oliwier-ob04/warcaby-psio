@@ -43,6 +43,18 @@ def liczba_damek(ruchy, gracz):
             licznik += 1
 
     return licznik
+# Obliczanie średniego czasu ruchu gracza
+def sredni_czas_ruchu(ruchy, gracz):
+    czasy = []
+
+    for ruch in ruchy:
+        if ruch["player"] == gracz:
+            czasy.append(ruch["time"])
+
+    if len(czasy) == 0:
+        return 0
+
+    return sum(czasy) / len(czasy)
 # Testowanie funkcji
 if __name__ == "__main__":
     sciezka = Path(__file__).parent / "test_data.json"
@@ -59,3 +71,6 @@ if __name__ == "__main__":
     print("\nLiczba promocji na damkę:")
     print("Białe:", liczba_damek(ruchy, "white"))
     print("Czarne:", liczba_damek(ruchy, "black"))
+    print("\nŚredni czas ruchu:")
+    print("Białe:", sredni_czas_ruchu(ruchy, "white"))
+    print("Czarne:", sredni_czas_ruchu(ruchy, "black"))
