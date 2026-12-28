@@ -55,6 +55,15 @@ def sredni_czas_ruchu(ruchy, gracz):
         return 0
 
     return sum(czasy) / len(czasy)
+# Zliczanie błędów strategicznych gracza
+def liczba_bledow(ruchy, gracz):
+    licznik = 0
+
+    for ruch in ruchy:
+        if ruch["player"] == gracz and ruch["error"]:
+            licznik += 1
+
+    return licznik
 # Testowanie funkcji
 if __name__ == "__main__":
     sciezka = Path(__file__).parent / "test_data.json"
@@ -74,3 +83,6 @@ if __name__ == "__main__":
     print("\nŚredni czas ruchu:")
     print("Białe:", sredni_czas_ruchu(ruchy, "white"))
     print("Czarne:", sredni_czas_ruchu(ruchy, "black"))
+    print("\nLiczba błędów strategicznych:")
+    print("Białe:", liczba_bledow(ruchy, "white"))
+    print("Czarne:", liczba_bledow(ruchy, "black"))
